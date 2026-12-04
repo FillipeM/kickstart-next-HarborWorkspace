@@ -125,6 +125,14 @@ Go to Settings > Live Preview. Click enable and select the `Preview` environment
 npm install
 ```
 
+## Deploying to Vercel
+
+In the Vercel project settings, add `NODE_OPTIONS` with the value
+`--experimental-require-module` for each environment you deploy to, then
+redeploy. Vercel disables this Node.js feature by default, but the jsdom
+dependency used to sanitize rich text requires it. See
+[Vercel's Node.js configuration documentation](https://vercel.com/docs/functions/runtimes/node-js/advanced-node-configuration#experimental-node.js-require-of-es-module).
+
 ### Run your app
 
 ```bash
